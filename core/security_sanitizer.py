@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 mahmut808
 # file: /home/mahmut/Desktop/uyumprotokol/core/security_sanitizer.py
 import re
 

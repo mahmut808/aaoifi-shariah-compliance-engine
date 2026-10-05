@@ -1,6 +1,6 @@
 # AAOIFI Shariah Compliance Engine (aaoifi-shariah-compliance-engine)
 
-[![License: BSL 1.1](https://img.shields.io/badge/License-BSL_1.1-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![UI: PyQt6](https://img.shields.io/badge/UI-PyQt6-blue.svg)](https://pypi.org/project/PyQt6/)
 [![Security: OWASP ASVS Hardened](https://img.shields.io/badge/Security-OWASP_ASVS_Hardened-green.svg)](#security-hardening-owasp-asvs)
@@ -17,7 +17,7 @@ Powered by a hybrid deterministic-classifier architecture utilizing ONNX Machine
 *   **GAT ONNX Classifier**: Classifies contracts and gauges compliance risks with real-time confidence scores using an optimized Graph Attention Network model.
 *   **Deterministic Rulesets**: 12 fully mapped and audited Islamic financial standards including:
     *   *Sarf (Standard 1)*, *Vedia (Standard 5)*, *Murabaha (Standard 8)*, *Ijarah (Standard 9)*, *Salam (Standard 10)*, *Istisna (Standard 11)*, *Musharaka (Standard 12)*, *Mudarabah (Standard 13)*, *Sukuk (Standard 17)*, *Karz (Standard 19)*, and *Takaful (Standard 26)*.
-*   **Dynamic Page Alignment**: Automatically links detected contract violations to the exact page range inside the authoritative Arabic, English, and Turkish AAOIFI PDF documents.
+*   **Dynamic Page Alignment**: Automatically links detected contract violations to the exact page range inside the Arabic, English, and Turkish AAOIFI PDF documents that you supply locally (see [Intellectual Property](#intellectual-property--copyright-disclaimer)).
 *   **OWASP ASVS Hardened Core**: Implements rigorous security sanitization preventing:
     *   Null Byte Injection (`\x00`)
     *   Directory Traversal / Path Injection
@@ -75,32 +75,34 @@ To meet the highest safety standards of banking software (OWASP Application Secu
     ```bash
     pip install -r requirements.txt
     ```
-3.  Run the application:
+3.  Obtain the AAOIFI standards documents from AAOIFI and place them in the project root (see [Intellectual Property](#intellectual-property--copyright-disclaimer)).
+4.  Run the application:
     ```bash
     python3 app_main.py
     ```
 
 ## Intellectual Property & Copyright Disclaimer
 
-*   **English and Turkish Versions**: The English and Turkish versions of the AAOIFI Shariah standards incorporated in this repository are compiled from publicly distributed reference documents.
-*   **Arabic Version**: The Arabic Shariah standards document (`723607313-معايير-الأيوفي-الشرعية-النسخة-العربية-2017.pdf`) is a copyrighted publication of AAOIFI. The developers and users of this repository must ensure they possess the necessary rights or licenses to use and display these documents in their respective production deployments.
+*   **AAOIFI standards are not distributed with this repository.** The Arabic, English, and Turkish AAOIFI Shariah standards are copyrighted publications of AAOIFI. They are not included here, and the repository's license does **not** cover them. You must obtain them from AAOIFI (or another authorized source) and ensure you hold the rights or licenses required for your use and any production deployment.
+*   **Where to put them:** keep the PDF files locally in the project root. The embedded viewer looks for these file names:
+    *   `Faizsiz Finans Standartları AAOIFI (Güncellenmiş Versiyon).pdf` (Turkish)
+    *   `Shariaa-Standards-ENG.pdf` (English)
+    *   `723607313-معايير-الأيوفي-الشرعية-النسخة-العربية-2017.pdf` (Arabic)
+
+    If a file is missing, the viewer shows a notice and the rest of the application keeps working. `*.pdf` is listed in `.gitignore` so these files are not committed by accident.
 *   All brand names, trademarks, and copyright assets related to AAOIFI standards are the sole property of **AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions)**. This repository does not claim any ownership over the original text of the standards.
+*   This software is an analysis aid. It is not a fatwa, a Shariah board ruling, or professional advice. Compliance decisions remain the responsibility of qualified Shariah scholars and your institution.
 
 ---
 
-## License & Pricing Model
+## License
 
-This project is licensed under the **Business Source License 1.1 (BSL 1.1)**.
+Copyright (C) 2026 mahmut808.
 
-### Non-Commercial Use (Free)
-*   **Academic, Educational, and Individual Use**: Fully free for educational, research, personal, and non-commercial development use.
+This project is free software licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)**. See [`LICENSE`](LICENSE).
 
-### Commercial Use (Annual Subscription)
-Any commercial or production deployment by financial institutions requires a paid annual subscription based on the organization's annual revenue:
+In short: you may use, study, modify, and redistribute the software. If you distribute it, **or let others interact with a modified version over a network** (for example as a hosted service), you must make the corresponding source code of your version available under the same license (AGPLv3, section 13). The software is provided "as is", without warranty. The AAOIFI standards documents are not covered by this license.
 
-*   **Tier 1 (Annual Revenue < $100M USD)**: **$15,000 USD / Year**
-*   **Tier 2 (Annual Revenue ≥ $100M USD / Enterprise)**: **$25,000 USD / Year**
+## Contributing
 
-For commercial licensing agreements or corporate invoicing, please contact **mahmut808** via GitHub or standard corporate inquiries. The software is provided "as-is" solely under an annual usage license, and does not include technical support, maintenance, or cybersecurity services.
-
-On **June 16, 2030**, the license will automatically convert to the **MIT License**.
+Contributions are welcome. Every commit must be signed off under the [Developer Certificate of Origin](DCO) (`git commit -s`). See [`CONTRIBUTING.md`](CONTRIBUTING.md).

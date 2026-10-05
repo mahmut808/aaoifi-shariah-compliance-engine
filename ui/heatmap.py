@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 mahmut808
 # file: /home/mahmut/Desktop/uyumprotokol/ui/heatmap.py
 from PyQt6.QtWidgets import QWidget, QGridLayout, QPushButton, QVBoxLayout, QLabel, QScrollArea
 from PyQt6.QtCore import pyqtSignal, Qt

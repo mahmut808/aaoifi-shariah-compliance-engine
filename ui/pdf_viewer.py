@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 mahmut808
 # file: /home/mahmut/Desktop/uyumprotokol/ui/pdf_viewer.py
 import os
 from PyQt6.QtWebEngineWidgets import QWebEngineView
